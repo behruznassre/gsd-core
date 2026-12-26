@@ -37,10 +37,10 @@ Before executing, discover project context:
 
 <step name="load_project_state" priority="first">
 @__GSD_PI_ENGINE_ROOT__/gsd-core/references/gsd-run-resolver.md
-In each Bash call, `source "__GSD_PI_ENGINE_ROOT__/gsd-core/workflows/_runtime-launcher.snippet.sh"`, never the .md.
+In each Bash call, `source "__GSD_PI_ENGINE_ROOT__/gsd-core/workflows/_runtime-launcher.snippet.sh"`, never the .md, and write in set values.
 
 If your prompt has a `<workstream>` line, start this shell with its `GSD_WS="…"` assignment (#6388).
-Set `PHASE` to the prompt's phase number, only if it matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, else stop. Write the values this file sets into each block that reads them.
+Set `PHASE` to the prompt's phase number, only if it matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, else stop.
 ```bash
 INIT=$(gsd_run query init.execute-phase ${GSD_WS:+--ws=${GSD_WS##* }} "${PHASE}")
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
@@ -774,7 +774,7 @@ gsd_run query state.record-session \
 @__GSD_PI_ENGINE_ROOT__/gsd-core/references/executor-ready-ids-gate.md
 
 **State command behaviors:**
-- `state advance-plan`: Increments Current Plan, detects last-plan edge case, sets status; keeps the position (`advanced: false`) on a plan whose SUMMARY is `blocked`
+- `state advance-plan`: Sets Current Plan to the first plan without a SUMMARY, detects the last plan, sets status; keeps the position (`advanced: false`) on a plan whose SUMMARY is `blocked`
 - `state update-progress`: Recalculates progress bar from SUMMARY.md counts on disk
 - `state record-metric`: Appends to Performance Metrics table
 - `state add-decision`: Adds to Decisions section, removes placeholders
